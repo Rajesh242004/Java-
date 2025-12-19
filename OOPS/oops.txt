@@ -1,0 +1,363 @@
+why oops
+
+SDLC - software development life cycle
+
+feasibilty
+analysis
+design
+implementation
+debudding
+testing
+
+characteristics of object
+1 state-set of attributes is called state
+2 Behaviour-set of attributes is called Behaviour
+3 Identity-uniqunes
+
+object:instance of class
+class:collection of methods 
+
+Calculator Calc = new Calculator()
+
+encapsulation
+
+with the help of access specifier
+private
+public 
+protected
+
+1                                 default     private     protected     public 
+same class                          yes         yes         yes           yes
+same package,subclass               yes         no          yes           yes
+same package non-subclass           yes         no          yes           yes
+different package subclass          no          no          yes           yes
+different package non subclass      no          no          no            yes
+
+constructor
+it should be public 
+there is no data type 
+
+java doesnt support pointer,template operator oveloading ,multiple inheritance,no destructor
+
+types
+default
+paramterized 
+
+this keyword - to load the current instance
+
+inheritance
+
+types
+single - one super class and one sub class
+multilevel - its a step by step A depends B ,C depends B 
+hierarchical - one super class and multiple sub class
+hybrid - multiple + multilevel inheritance is a hybrid   - java doesn't support hybrid
+
+why java doesn't support multiple inheritance   
+
+
+Super keyword  - to call the super class things and constructor
+rule:
+it should be called at the first 
+
+polymorphims
+many Behaviour
+types- static and synamic
+static or compile time or early binding -when the object invoked my compiled time
+dynamic or method overriding or late binding -when objext invoked by runtime
+
+static -method overloading constuctor overloaing and variable length arguments
+dynamic-method overriden virtual method invokation
+
+method overloading rules
+arguments list must be different                                       class Bank{
+
+                          
+
+                                                                                         }
+return type may or may not might be different 
+
+variable length arguments (method overloading)
+eg:public double (int...a){
+    return a;                                                                 Bank bnk = new Bank();
+}
+
+dynamic-object invoked during the runtime or method overriden
+same method name with different definition
+
+upcasting- A a = new A();
+downcsting or dynamic method dispatch or virtual - A a = new B() ->refernce of parent and object of chile class
+
+
+interface----> multiple inheritance abstraction polymorphism
+cannot create class for the interface 
+only we can declare the method
+by default public void abstract
+class to class --> extends
+interface to interface --> extends
+class to interface --> implements
+
+
+abstraction 
+cannot create object for the abstract class
+whenever a method is created as abstract it should defined in the sub class that extends
+an abstract method can be created only inside the abstract class
+
+Collections
+
+indexof() --> to retrieve the index
+collection --> based on elements
+List --> is based on the index
+
+set treeSet --> sorted
+
+generic type --> java developers used object to store any type of data   having different types of data types
+it is an type safety
+
+primitive data type  -> object -> auto boxing
+converting primitive data type into object is called auto boxing
+int a = 10;
+Integer a = new Integer(a) --> auto boxing 
+writing int as integer is called wrapper class
+
+coverting object to primitive data type is called auto unboxing
+
+wrapper classes --> Integer,Float,Double,Chracter,Boolean,Byte,String
+
+Generic Type Parameters
+T->type
+E->element
+K->key
+N->Number
+V->Value
+
+key --> does not create the duplicate but update the values
+101=red
+102=black
+101=violet --> it is updated and gets printed
+
+object-java.lang.object
+toString() --> to return a string representation of an object
+equals()  -->equalize memory data
+hashcode()  --> equalize memory address
+
+treeSet
+both are interface
+comparable -->compare to
+comparative --> compare method 
+
+String -- predefined class in the java.lang package  
+it is also a sequence of Chracter
+it is immutable (cannot be changed)--because java maintains a string constant pool a special area in memory where string literals are stored and reused since it is immutable java can safely store and reuse
+
+methods of string
+charAt()
+length()
+substring()
+equals()--override the object value
+indexof() 
+compareto()--it return the numerical value
+concat()
+replace()
+replaceAll()
+startWith()--checks the starting and the ending value 
+trim()--to remove the space
+toUpperCase()
+tolowerCase()
+split()
+toCharArray()
+isEmpty()--check if it is empyu or not and give the value as true or false
+format()--%s is for String and %d is for integer
+
+String Builder vs String Buffer
+
+Index          String                 String Buffer      String Builder
+storage area   constant string pool   heap               heap
+modifiable     no(immutable)          yes(mutable)       yes(mutable)
+Thread safe    yes                    yes                no
+Thread safe    fast                   very slow          fast
+
+String Builder--fast not thread safe
+String Buffer--slow but thread safe
+
+comman method in builder and buffer  both are in java.util while string in java.lang
+append()
+insert()
+replace()
+reverse()
+
+String Tokenizer -- it is in util package to overcome the split()
+-- methods
+hasMoreTokens()
+nextToken()
+countTokens()
+
+Exception Handling -- lang package
+In Java, an exception is an unexpected event that disrupts the normal flow of a program during execution.
+         Object
+            |
+         Throwable
+            | 
+    Error and Exception
+                 |
+           Runtime Exception  
+                  | 
+        Checked And UnChecked Exception  
+
+checked exception -- compile time
+IOException	
+SQLException	
+ClassNotFoundException	
+FileNotFoundException  
+
+UnChecked Exception
+ArithmeticException	
+NullPointerException	
+ArrayIndexOutOfBoundsException
+NumberFormatException
+
+Exception Handlers  it has no memory
+try
+catch
+finally -- runs no matter what always prints whats in it
+throw -- take only one catch      
+throws  --  take multiple catch
+try with resource or auto closable  -- java 8 new feature
+try(FileReader a = new FileReader("java.txt))
+{
+   a.read()
+   System.out.println(a)
+}
+
+✅ throw vs throws in Java
+Feature	throw	throws
+Purpose	To manually throw an exception	To declare that a method may throw an exception
+Used where?	Inside method or block	In method declaration
+Syntax	throw new Exception("message");	public void method() throws Exception
+Can throw	Only one exception	Can declare multiple exceptions
+
+Streams -- IO package
+Streams is an collection or sequence of elements (data) like an list or an array that can be processed in a functional way(like lambda expression)
+Used to write the clean code and to perform bulk operations like map , filter , sorting and aviod writing loops and conditions manually
+
+Flow of data
+Types -- charater stream and Byte Streams
+character -- 16bit,fast,access file characted by charater,secured
+Byte -- 8bit,access file by byte by byte 
+
+
+Character Streams
+Reader-- buffer reader char array reader , string reader,file reader ,pipe reader ,file reader,input stream reader
+Writer -- buufer writer ,char array writer,
+
+Byte Streams
+Input Streams -- buffer reader char array reader , string reader,file reader ,pipe reader ,file reader,input stream reader
+Output Streams --   buufer writer ,char array writer,
+
+Threads and process
+Process is an execution of the program where thread is the part of the process
+A thread is a lang package
+Thread in java is a subprocess a smallest unit of execution 
+Java support multithreading
+
+Threads Class
+Runnable interface
+
+New thread -> start(Runnable) -> run(Running) ->waiting(sleep(),wait()) -> dead(end of execution)
+
+Methods in Threads
+
+start() -> Starts the thread and calls run()
+run() -> Defines the code that executes in the thread
+sleep(ms) -> Pauses thread for specified time
+join() -> Waits for thread to finish
+isAlive() -> Checks if thread is still running
+setPriority() -> sets thread priority(1 to 10)
+suspend()
+stop()
+join()
+wait()
+setname()
+currentthradName()
+interrept()
+yield()
+is interrept()
+
+What is synchorinazation in java
+To control access to shared resources in a multithread environment when multithreading concurrently access and modify the sahred data it can lead to data inconsistency and race conditions
+To stop this use volatile keyword...
+
+
+Java DataBase Connection
+Collections of information
+
+DBMS
+software to update and reterive data
+Language -- SQL -- supporting language MySQL
+
+DDL-data definition language:create,alter,truncate,drop
+DML-data manipulation language:select,insert,update,delete
+DQL-data query language
+DCL-data control language:grant,revoke
+TCL:transaction control language :commit,rollback
+
+MySQL parent user is root
+
+JDBC-Java Databse Connectivity (Java.sql package)
+Steps:
+
+Download Mysql driver
+create java class
+class.forName("com.jdbc.Mysql.driver");
+connection con=driverManager.getConnection("url","username","password");
+Statement stmt=con.createStatement();
+ResultSet rs=stmt.executeQuery("select*from employee");
+
+Web Application development
+web pages --  collection of static files
+web browser -- html language
+client ---> server
+GUI-- Graphical User Interface ---> server
+
+HTTP:   Hypertext transport protocol --> server through coding
+
+CGI -- common gate way interface -- implements it is a platform dependent 
+
+where java is a platform independent (servlet vs JSP)
+
+Servlet:
+🔸 Servlet
+A Servlet is a Java class used to handle HTTP requests and generate responses (usually in HTML or JSON). It runs on a Java-enabled web server (like Apache Tomcat).
+
+✅ Key Features:
+Part of Java EE (Jakarta EE) specification.
+
+Handles business logic and request processing.
+
+Used to generate dynamic content.
+
+Requires writing Java code to handle HTML manually.
+
+JSP(Java Server PAge):
+JSP is a template-based technology that allows you to write HTML pages with embedded Java code using special tags like <% %>. JSP is easier to use for designing the view (UI) part of your application.
+
+✅ Key Features:
+Easier to write HTML with embedded Java.
+
+Mainly used for UI/view logic.
+
+JSP is internally converted into a Servlet by the server during execution.
+
+
+Server understands only web.xml
+HTTP methods:
+GET
+POST
+PUT
+DELETE
+
+Server understands only GET and POST 
+
+JSP tags:
+<%     %> --> scriplet tags only for java Syntax
+<!%    %> --> declaration tags for variable declaration

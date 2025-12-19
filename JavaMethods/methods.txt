@@ -1,0 +1,12 @@
+various java methods...
+
+Static Method..
+static method can be called without creatin the object
+A static method can be called only by its method name when it is in the same class
+when it in another class we need to call the mmethod using the (Classname.methodname)
+
+Recursion..
+Method or function repeat itself
+it needs a base case and a contion where the method should get stopped but with different modified parameters
+Base case-The condition that stops the recursion
+Recursive call – The method calling itself with updated arguments.
